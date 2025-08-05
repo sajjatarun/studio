@@ -1,0 +1,138 @@
+'use client';
+
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as z from 'zod';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { useToast } from '@/hooks/use-toast';
+import { generateQuizQuestions } from '@/ai/flows/generate-quiz-questions';
+import { Loader2, Sparkles } from 'lucide-react';
+import type { Quiz } from '@/lib/types';
+import { QuizInterface } from '@/components/quiz-interface';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+
+const formSchema = z.object({
+  learningPlanContent: z.string().min(5, { message: 'Please enter a topic with at least 5 characters.' }),
+  numberOfQuestions: z.coerce.number().min(1).max(10),
+});
+
+export default function QuizPage() {
+  const { toast } = useToast();
+  const [quiz, setQuiz] = useState<Quiz | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [quizKey, setQuizKey] = useState(0);
+
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      learningPlanContent: '',
+      numberOfQuestions: 5,
+    },
+  });
+
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    setIsLoading(true);
+    setQuiz(null);
+    try {
+      const result = await generateQuizQuestions(values);
+      setQuiz(result);
+      setQuizKey(prev => prev + 1); // To re-mount the quiz interface
+      toast({
+        title: 'Quiz Generated!',
+        description: 'Your quiz is ready. Good luck!',
+      });
+    } catch (error) {
+      console.error(error);
+      toast({
+        variant: 'destructive',
+        title: 'Error Generating Quiz',
+        description: 'An unexpected error occurred. Please try again.',
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
+  const handleCreateNewQuiz = () => {
+    setQuiz(null);
+    form.reset();
+  }
+
+  if (quiz) {
+    return <QuizInterface key={quizKey} quiz={quiz} onCreateNewQuiz={handleCreateNewQuiz} />;
+  }
+
+  return (
+    <div className="space-y-8 flex flex-col items-center">
+       <div className="text-center">
+        <h1 className="text-3xl font-bold tracking-tight">Generate a Quiz</h1>
+        <p className="text-muted-foreground">Test your knowledge on any subject.</p>
+      </div>
+
+      <Card className="w-full max-w-lg">
+        <CardHeader>
+          <CardTitle>Quiz Setup</CardTitle>
+          <CardDescription>Enter a topic to generate a quiz.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+              <FormField
+                control={form.control}
+                name="learningPlanContent"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Topic</FormLabel>
+                    <FormControl>
+                      <Input placeholder="e.g., 'The American Revolution' or 'Mitochondrial DNA'" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="numberOfQuestions"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Number of Questions</FormLabel>
+                    <Select onValueChange={(value) => field.onChange(Number(value))} defaultValue={String(field.value)}>
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select number of questions" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        {[3, 5, 7, 10].map(num => (
+                          <SelectItem key={num} value={String(num)}>{num} Questions</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <Button type="submit" disabled={isLoading} className="w-full">
+                {isLoading ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    Generating...
+                  </>
+                ) : (
+                  <>
+                    <Sparkles className="mr-2 h-4 w-4" />
+                    Generate Quiz
+                  </>
+                )}
+              </Button>
+            </form>
+          </Form>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
