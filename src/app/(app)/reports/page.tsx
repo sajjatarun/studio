@@ -1,7 +1,10 @@
+'use client';
+
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { BarChart, Book, CheckCircle, Target, ArrowUp, ArrowDown } from "lucide-react";
-import { ChartContainer, ChartTooltip, ChartTooltipContent, Line, XAxis, YAxis, CartesianGrid, LineChart as RechartsLineChart } from '@/components/ui/chart';
+import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
 import { Separator } from "@/components/ui/separator";
+import { LineChart as RechartsLineChart, Line, XAxis, YAxis, CartesianGrid } from 'recharts';
 
 const performanceData = [
   { week: "Week 1", score: 78 },
@@ -118,7 +121,7 @@ export default function ReportsPage() {
             <CardHeader>
                 <CardTitle>Areas of Focus</CardTitle>
                 <CardDescription>Topics where you excel and areas for improvement.</CardDescription>
-            </CardHeader>
+            </Header>
             <CardContent className="space-y-4">
                 <div>
                     <h3 className="font-semibold text-green-600">Strengths</h3>
