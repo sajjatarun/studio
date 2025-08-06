@@ -16,7 +16,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 
 const formSchema = z.object({
   gradeLevel: z.string({ required_error: 'Please select your grade level.' }),
-  numberOfQuestions: z.coerce.number().min(3).max(10),
 });
 
 export default function QuizPage() {
@@ -27,9 +26,7 @@ export default function QuizPage() {
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
-    defaultValues: {
-      numberOfQuestions: 5,
-    },
+    defaultValues: {},
   });
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
@@ -68,7 +65,7 @@ export default function QuizPage() {
     <div className="space-y-8 flex flex-col items-center">
        <div className="text-center">
         <h1 className="text-3xl font-bold tracking-tight">Generate a Quiz</h1>
-        <p className="text-muted-foreground">Test your knowledge on any subject.</p>
+        <p className="text-muted-foreground">A 25-question quiz will be generated based on your grade level.</p>
       </div>
 
       <Card className="w-full max-w-lg">
@@ -97,28 +94,6 @@ export default function QuizPage() {
                         <SelectItem value="11th Grade">11th Grade</SelectItem>
                         <SelectItem value="12th Grade">12th Grade</SelectItem>
                         <SelectItem value="College Freshman">College Freshman</SelectItem>
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="numberOfQuestions"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Number of Questions</FormLabel>
-                    <Select onValueChange={(value) => field.onChange(Number(value))} defaultValue={String(field.value)}>
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Select number of questions" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        {[3, 5, 7, 10].map(num => (
-                          <SelectItem key={num} value={String(num)}>{num} Questions</SelectItem>
-                        ))}
                       </SelectContent>
                     </Select>
                     <FormMessage />

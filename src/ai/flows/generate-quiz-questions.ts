@@ -13,10 +13,6 @@ import {z} from 'genkit';
 
 const GenerateQuizQuestionsInputSchema = z.object({
   gradeLevel: z.string().describe('The grade level of the student.'),
-  numberOfQuestions: z
-    .number()
-    .describe('The number of questions to generate for the quiz.')
-    .default(5),
 });
 export type GenerateQuizQuestionsInput = z.infer<typeof GenerateQuizQuestionsInputSchema>;
 
@@ -47,11 +43,10 @@ You will generate a quiz based on the student's grade level, with questions cove
 - For 11th & 12th Grade / College, subjects are: Physics, Chemistry, Biology, and Advanced Maths.
 
 Generate a mix of questions from the appropriate subjects.
-The quiz should have the number of questions specified in the input.
+The quiz should have 25 questions.
 Each question should have multiple choice options and a correct answer.
 
 Grade Level: {{{gradeLevel}}}
-Number of Questions: {{{numberOfQuestions}}}
 
 Output the quiz in the following JSON format:
 {
