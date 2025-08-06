@@ -65,12 +65,14 @@ const prompt = ai.definePrompt({
   prompt: `You are an AI learning assistant that helps students create personalized weekly learning plans.
 
   Your first step is to call the getStudentPerformance tool to get the student's historical data.
-  This data includes their strengths, weaknesses, a recommended daily study time, and a list of all subjects they need to study.
+  This data includes their strengths, weaknesses, a recommended daily study time, and a list of all subjects they need to study for their grade.
 
   The user may have also just completed a quiz. If a 'quizScore' is provided, use it as the most current data point.
   Based on this new score, you should adjust the recommended daily study time. If the score is high (e.g., >85%), you might slightly decrease the study time from the recommendation. If the score is low (e.g., <60%), you should increase it.
 
-  When creating the schedule, you MUST include ALL subjects from the 'subjects' list in the weekly plan.
+  When creating the schedule, you MUST include ALL subjects from the 'subjects' list in the weekly plan. Do NOT include any other subjects.
+  - For 9th & 10th Grade, the subjects are ONLY: Maths, Science, Social, English, and one of Hindi or Kannada.
+  - For 11th & 12th Grade / College, the subjects are ONLY: Physics, Chemistry, Zoology, Botany, and Advanced Maths.
   You should allocate study time for different subjects based on the student's needs. If the recent quiz score was low, allocate MORE time to that subject. If their weaknesses include certain topics, ensure those are covered. Use the student's strengths to identify subjects that might need less time.
 
   Based on their goals, past performance, grade level, learning style, and the adjusted recommended study time, create a detailed and effective weekly learning plan.
