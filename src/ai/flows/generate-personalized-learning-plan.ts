@@ -69,6 +69,8 @@ const prompt = ai.definePrompt({
   The user may have also just completed a quiz. If a 'quizScore' is provided, use it as the most current data point.
   Based on this new score, you should adjust the recommended daily study time. If the score is high (e.g., >85%), you might slightly decrease the study time from the recommendation. If the score is low (e.g., <60%), you should increase it.
 
+  When creating the schedule, you MUST allocate study time for different subjects based on the student's needs. If the recent quiz score was low, allocate MORE time to that subject. If their weaknesses include certain topics, ensure those are covered. Use the student's strengths to identify subjects that might need less time.
+
   Based on their goals, past performance, grade level, learning style, and the adjusted recommended study time, create a detailed and effective weekly learning plan.
 
   Student Goals: {{{studentGoals}}}
