@@ -14,10 +14,11 @@ import { Badge } from './ui/badge';
 
 interface QuizInterfaceProps {
   quiz: Quiz;
+  gradeLevel: string;
   onCreateNewQuiz: () => void;
 }
 
-export function QuizInterface({ quiz, onCreateNewQuiz }: QuizInterfaceProps) {
+export function QuizInterface({ quiz, gradeLevel, onCreateNewQuiz }: QuizInterfaceProps) {
   const router = useRouter();
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, string>>({});
@@ -55,7 +56,7 @@ export function QuizInterface({ quiz, onCreateNewQuiz }: QuizInterfaceProps) {
 
   const handleGoToLearningPlan = () => {
     const percentage = (score / quiz.questions.length) * 100;
-    router.push(`/learning-plan?score=${percentage}`);
+    router.push(`/learning-plan?score=${percentage}&gradeLevel=${encodeURIComponent(gradeLevel)}`);
   }
 
   if (isSubmitted) {

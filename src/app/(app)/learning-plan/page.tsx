@@ -21,12 +21,12 @@ import { useSearchParams } from 'next/navigation';
 const formSchema = z.object({
   studentGoals: z.string().min(10, { message: 'Please describe your goals in at least 10 characters.' }),
   learningStyle: z.string({ required_error: 'Please select your learning style.' }),
-  gradeLevel: z.string().optional(),
 });
 
 function LearningPlanFormComponent() {
   const searchParams = useSearchParams();
   const score = searchParams.get('score');
+  const gradeLevel = searchParams.get('gradeLevel');
 
   const { toast } = useToast();
   const [learningPlan, setLearningPlan] = useState<string | null>(null);
@@ -40,12 +40,20 @@ function LearningPlanFormComponent() {
   });
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
+    if (!gradeLevel) {
+        toast({
+            variant: 'destructive',
+            title: 'Grade Level Missing',
+            description: 'Please take a quiz first to set your grade level.',
+        });
+        return;
+    }
     setIsLoading(true);
     setLearningPlan(null);
     try {
       const result = await generatePersonalizedLearningPlan({
         ...values,
-        gradeLevel: '11th Grade',
+        gradeLevel: gradeLevel,
         quizScore: score ? parseFloat(score) : undefined,
       });
       setLearningPlan(result.weeklyLearningPlan);

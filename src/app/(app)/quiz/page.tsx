@@ -21,6 +21,7 @@ const formSchema = z.object({
 export default function QuizPage() {
   const { toast } = useToast();
   const [quiz, setQuiz] = useState<Quiz | null>(null);
+  const [gradeLevel, setGradeLevel] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [quizKey, setQuizKey] = useState(0);
 
@@ -35,6 +36,7 @@ export default function QuizPage() {
     try {
       const result = await generateQuizQuestions(values);
       setQuiz(result);
+      setGradeLevel(values.gradeLevel);
       setQuizKey(prev => prev + 1); // To re-mount the quiz interface
       toast({
         title: 'Quiz Generated!',
@@ -54,11 +56,12 @@ export default function QuizPage() {
 
   const handleCreateNewQuiz = () => {
     setQuiz(null);
+    setGradeLevel(null);
     form.reset();
   }
 
-  if (quiz) {
-    return <QuizInterface key={quizKey} quiz={quiz} onCreateNewQuiz={handleCreateNewQuiz} />;
+  if (quiz && gradeLevel) {
+    return <QuizInterface key={quizKey} quiz={quiz} gradeLevel={gradeLevel} onCreateNewQuiz={handleCreateNewQuiz} />;
   }
 
   return (
