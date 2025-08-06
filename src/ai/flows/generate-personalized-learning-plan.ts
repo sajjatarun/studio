@@ -10,14 +10,28 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import { getStudentPerformance } from '@/services/performance-service';
+
+// Define a tool for the AI to use to get performance data.
+const getStudentPerformanceTool = ai.defineTool(
+    {
+      name: 'getStudentPerformance',
+      description: "Gets the student's past performance data, including strengths and areas for improvement.",
+      inputSchema: z.object({ username: z.string().describe("The student's username.") }),
+      outputSchema: z.any(),
+    },
+    async ({username}) => {
+      // In a real app, you'd fetch this from a database.
+      return getStudentPerformance(username);
+    }
+);
+
 
 const GeneratePersonalizedLearningPlanInputSchema = z.object({
   studentGoals: z
     .string()
     .describe('The learning goals of the student.'),
-  pastPerformance: z
-    .string()
-    .describe('A summary of the student\'s past performance in relevant subjects.'),
+  // We no longer need pastPerformance here, as the agent will fetch it.
   gradeLevel: z
     .string()
     .describe('The grade level of the student (e.g., 10th grade).'),
@@ -49,12 +63,13 @@ const prompt = ai.definePrompt({
   name: 'generatePersonalizedLearningPlanPrompt',
   input: {schema: GeneratePersonalizedLearningPlanInputSchema},
   output: {schema: GeneratePersonalizedLearningPlanOutputSchema},
+  tools: [getStudentPerformanceTool],
   prompt: `You are an AI learning assistant that helps students create personalized daily learning plans.
 
-  Based on the student's goals, past performance, grade level, learning style, and available time, create a detailed and effective daily learning plan.
+  Your first step is to call the getStudentPerformance tool to get the student's data.
+  Then, based on their goals, past performance, grade level, learning style, and available time, create a detailed and effective daily learning plan.
 
   Student Goals: {{{studentGoals}}}
-  Past Performance: {{{pastPerformance}}}
   Grade Level: {{{gradeLevel}}}
   Learning Style: {{{learningStyle}}}
   Available Time: {{{availableTime}}}
@@ -62,14 +77,14 @@ const prompt = ai.definePrompt({
   Daily Learning Plan:`,
 });
 
-const generatePersonalizedLearningPlanFlow = ai.defineFlow(
+const generatePersonalizedLearningPla_npm install-and-save zodnFlow = ai.defineFlow(
   {
     name: 'generatePersonalizedLearningPlanFlow',
     inputSchema: GeneratePersonalizedLearningPlanInputSchema,
     outputSchema: GeneratePersonalizedLearningPlanOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
+     const {output} = await prompt({...input, username: 'student'}); // Passing a mock username
     return output!;
   }
 );

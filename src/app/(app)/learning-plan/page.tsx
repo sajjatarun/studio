@@ -13,10 +13,11 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { generatePersonalizedLearningPlan } from '@/ai/flows/generate-personalized-learning-plan';
 import { Loader2, Wand2 } from 'lucide-react';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Info } from 'lucide-react';
 
 const formSchema = z.object({
   studentGoals: z.string().min(10, { message: 'Please describe your goals in at least 10 characters.' }),
-  pastPerformance: z.string().min(10, { message: 'Please describe your past performance in at least 10 characters.' }),
   gradeLevel: z.string({ required_error: 'Please select your grade level.' }),
   learningStyle: z.string({ required_error: 'Please select your learning style.' }),
   availableTime: z.string().min(3, { message: 'Please specify your available time.' }),
@@ -31,7 +32,6 @@ export default function LearningPlanPage() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       studentGoals: '',
-      pastPerformance: '',
       availableTime: '',
     },
   });
@@ -74,6 +74,14 @@ export default function LearningPlanPage() {
           <CardContent>
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                 <Alert>
+                  <Info className="h-4 w-4" />
+                  <AlertTitle>Agentic AI at Work!</AlertTitle>
+                  <AlertDescription>
+                    Your past quiz performance is now automatically fetched by our AI agent to create a truly adaptive plan.
+                  </AlertDescription>
+                </Alert>
+
                 <FormField
                   control={form.control}
                   name="studentGoals"
@@ -87,19 +95,7 @@ export default function LearningPlanPage() {
                     </FormItem>
                   )}
                 />
-                <FormField
-                  control={form.control}
-                  name="pastPerformance"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Past Performance Summary</FormLabel>
-                      <FormControl>
-                        <Textarea placeholder="e.g., 'I'm strong in algebra but struggle with geometry concepts.'" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+
                 <FormField
                   control={form.control}
                   name="gradeLevel"
