@@ -3,16 +3,17 @@
 
 const mockPerformanceData: Record<string, any> = {
     'student': {
-      strengths: ['Algebra Basics', 'Linear Equations'],
-      weaknesses: ['Quadratic Formulas', 'Trigonometry'],
+      strengths: ['Biology', 'Physics'],
+      weaknesses: ['Chemistry', 'Maths'],
       recentScores: [
-        { topic: 'Linear Equations', score: 95 },
-        { topic: 'Quadratic Formulas', score: 62 },
-        { topic: 'Algebra Basics', score: 88 },
+        { topic: 'Physics', score: 92 },
+        { topic: 'Maths', score: 65 },
+        { topic: 'Biology', score: 88 },
+        { topic: 'Chemistry', score: 71 },
       ],
-      recommendations: 'Focus on practice problems for quadratic equations and review basic trigonometry identities.',
+      recommendations: 'Focus on practice problems for Organic Chemistry and review key Calculus concepts.',
       // The agent will use this to automatically determine the plan's duration.
-      recommendedStudyTime: '1.5 hours'
+      recommendedStudyTime: '2 hours'
     }
   };
   
