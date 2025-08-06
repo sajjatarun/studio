@@ -10,6 +10,7 @@ import { Label } from './ui/label';
 import { Progress } from './ui/progress';
 import { cn } from '@/lib/utils';
 import { CheckCircle, XCircle, Award, RotateCw, BookOpen } from 'lucide-react';
+import { Badge } from './ui/badge';
 
 interface QuizInterfaceProps {
   quiz: Quiz;
@@ -97,6 +98,9 @@ export function QuizInterface({ quiz, onCreateNewQuiz }: QuizInterfaceProps) {
         </div>
       <Card>
         <CardHeader>
+          {currentQuestion.subject && (
+              <Badge variant="secondary" className="w-fit mb-2">{currentQuestion.subject}</Badge>
+          )}
           <CardTitle className="text-xl leading-relaxed">{currentQuestion.question}</CardTitle>
         </CardHeader>
         <CardContent>
