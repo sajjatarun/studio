@@ -23,7 +23,7 @@ const formSchema = z.object({
 });
 
 const subjects9And10 = ['Maths', 'Science', 'Social', 'English', 'Hindi/Kannada'];
-const subjects11And12 = ['Physics', 'Maths', 'Chemistry', 'Biology'];
+const subjects11And12 = ['Physics', 'Chemistry', 'Biology', 'Advanced Maths'];
 
 export default function QuizPage() {
   const { toast } = useToast();
@@ -49,7 +49,7 @@ export default function QuizPage() {
   }
   
   // Reset subject if grade changes and selected subject is no longer valid
-  if (watchedGrade && !subjectList.includes(form.getValues('subject'))) {
+  if (watchedGrade && form.getValues('subject') && !subjectList.includes(form.getValues('subject'))) {
       form.setValue('subject', '');
   }
 
@@ -131,7 +131,7 @@ export default function QuizPage() {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Subject</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value} disabled={!watchedGrade}>
+                    <Select onValueChange={field.onChange} value={field.value} defaultValue={field.value} disabled={!watchedGrade}>
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder="Select a subject" />
