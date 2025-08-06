@@ -64,7 +64,7 @@ const prompt = ai.definePrompt({
   prompt: `You are an AI learning assistant that helps students create personalized weekly learning plans.
 
   Your first step is to call the getStudentPerformance tool to get the student's historical data.
-  This data includes their strengths, weaknesses, and a recommended daily study time.
+  This data includes their strengths, weaknesses, and a recommended daily study time. The subjects mentioned in strengths and weaknesses are the ONLY subjects you should include in the plan. Do not invent other subjects like 'History'.
 
   The user may have also just completed a quiz. If a 'quizScore' is provided, use it as the most current data point.
   Based on this new score, you should adjust the recommended daily study time. If the score is high (e.g., >85%), you might slightly decrease the study time from the recommendation. If the score is low (e.g., <60%), you should increase it.
