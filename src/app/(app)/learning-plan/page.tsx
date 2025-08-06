@@ -20,7 +20,6 @@ const formSchema = z.object({
   studentGoals: z.string().min(10, { message: 'Please describe your goals in at least 10 characters.' }),
   gradeLevel: z.string({ required_error: 'Please select your grade level.' }),
   learningStyle: z.string({ required_error: 'Please select your learning style.' }),
-  availableTime: z.string().min(3, { message: 'Please specify your available time.' }),
 });
 
 export default function LearningPlanPage() {
@@ -32,7 +31,6 @@ export default function LearningPlanPage() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       studentGoals: '',
-      availableTime: '',
     },
   });
 
@@ -78,7 +76,7 @@ export default function LearningPlanPage() {
                   <Info className="h-4 w-4" />
                   <AlertTitle>Agentic AI at Work!</AlertTitle>
                   <AlertDescription>
-                    Your past quiz performance is now automatically fetched by our AI agent to create a truly adaptive plan.
+                    Your past quiz performance and recommended study time are automatically fetched by our AI agent to create a truly adaptive plan.
                   </AlertDescription>
                 </Alert>
 
@@ -139,19 +137,6 @@ export default function LearningPlanPage() {
                           <SelectItem value="Reading/Writing">Reading/Writing</SelectItem>
                         </SelectContent>
                       </Select>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="availableTime"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Available Study Time Per Day</FormLabel>
-                      <FormControl>
-                        <Input placeholder="e.g., '2 hours'" {...field} />
-                      </FormControl>
                       <FormMessage />
                     </FormItem>
                   )}

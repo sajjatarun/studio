@@ -10,7 +10,9 @@ const mockPerformanceData: Record<string, any> = {
         { topic: 'Quadratic Formulas', score: 62 },
         { topic: 'Algebra Basics', score: 88 },
       ],
-      recommendations: 'Focus on practice problems for quadratic equations and review basic trigonometry identities.'
+      recommendations: 'Focus on practice problems for quadratic equations and review basic trigonometry identities.',
+      // The agent will use this to automatically determine the plan's duration.
+      recommendedStudyTime: '1.5 hours'
     }
   };
   
@@ -20,7 +22,8 @@ const mockPerformanceData: Record<string, any> = {
         strengths: [], 
         weaknesses: [], 
         recentScores: [],
-        recommendations: 'No performance data found. Complete some quizzes to get started.'
+        recommendations: 'No performance data found. Complete some quizzes to get started.',
+        recommendedStudyTime: '1 hour'
     };
   }
   

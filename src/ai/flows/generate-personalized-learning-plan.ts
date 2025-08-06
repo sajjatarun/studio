@@ -16,7 +16,7 @@ import { getStudentPerformance } from '@/services/performance-service';
 const getStudentPerformanceTool = ai.defineTool(
     {
       name: 'getStudentPerformance',
-      description: "Gets the student's past performance data, including strengths and areas for improvement.",
+      description: "Gets the student's past performance data, including strengths, areas for improvement, and recommended study time.",
       inputSchema: z.object({ username: z.string().describe("The student's username.") }),
       outputSchema: z.any(),
     },
@@ -31,16 +31,12 @@ const GeneratePersonalizedLearningPlanInputSchema = z.object({
   studentGoals: z
     .string()
     .describe('The learning goals of the student.'),
-  // We no longer need pastPerformance here, as the agent will fetch it.
   gradeLevel: z
     .string()
     .describe('The grade level of the student (e.g., 10th grade).'),
   learningStyle: z
     .string()
     .describe('The preferred learning style of the student (e.g., visual, auditory, kinesthetic).'),
-  availableTime: z
-    .string()
-    .describe('The amount of time the student has available for studying each day (e.g., 2 hours).'),
 });
 export type GeneratePersonalizedLearningPlanInput = z.infer<
   typeof GeneratePersonalizedLearningPlanInputSchema
@@ -67,12 +63,13 @@ const prompt = ai.definePrompt({
   prompt: `You are an AI learning assistant that helps students create personalized daily learning plans.
 
   Your first step is to call the getStudentPerformance tool to get the student's data.
-  Then, based on their goals, past performance, grade level, learning style, and available time, create a detailed and effective daily learning plan.
+  This data includes their strengths, weaknesses, and a recommended daily study time.
+  
+  Based on their goals, past performance, grade level, learning style, and the recommended study time you retrieved, create a detailed and effective daily learning plan.
 
   Student Goals: {{{studentGoals}}}
   Grade Level: {{{gradeLevel}}}
   Learning Style: {{{learningStyle}}}
-  Available Time: {{{availableTime}}}
 
   Generate the output as an HTML table that looks like a school timetable.
   The table should have columns for "Time", "Subject", and "Activity".
