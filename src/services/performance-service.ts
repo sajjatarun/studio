@@ -35,7 +35,7 @@ const mockPerformanceData: Record<string, any> = {
     console.log(`Fetching performance data for ${username}...`);
     // Mocking for different grade levels. In a real app, this would be dynamic.
     // We are simulating having different users for different grades.
-    const grade = username.includes('11') || username.includes('12') ? 11 : 9;
+    const grade = username.includes('11') || username.includes('12') || username.includes('College') ? 11 : 9;
     const studentData = grade >= 11 ? mockPerformanceData['student-11'] : mockPerformanceData['student-9'];
     
     if (studentData) {
