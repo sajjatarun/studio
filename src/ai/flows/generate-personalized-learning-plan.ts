@@ -53,12 +53,13 @@ export type GeneratePersonalizedLearningPlanOutput = z.infer<
 export async function generatePersonalizedLearningPlan(
   input: GeneratePersonalizedLearningPlanInput
 ): Promise<GeneratePersonalizedLearningPlanOutput> {
-  return generatePersonalizedLearningPlanFlow(input);
+  const username = input.gradeLevel.includes('11') || input.gradeLevel.includes('12') || input.gradeLevel.includes('College') ? 'student-11' : 'student-9';
+  return generatePersonalizedLearningPlanFlow({...input, username});
 }
 
 const prompt = ai.definePrompt({
   name: 'generatePersonalizedLearningPlanPrompt',
-  input: {schema: GeneratePersonalizedLearningPlanInputSchema},
+  input: {schema: GeneratePersonalizedLearningPlanInputSchema.extend({ username: z.string() })},
   output: {schema: GeneratePersonalizedLearningPlanOutputSchema},
   tools: [getStudentPerformanceTool],
   prompt: `You are an AI learning assistant that helps students create personalized weekly learning plans.
@@ -120,11 +121,11 @@ const prompt = ai.definePrompt({
 const generatePersonalizedLearningPlanFlow = ai.defineFlow(
   {
     name: 'generatePersonalizedLearningPlanFlow',
-    inputSchema: GeneratePersonalizedLearningPlanInputSchema,
+    inputSchema: GeneratePersonalizedLearningPlanInputSchema.extend({ username: z.string() }),
     outputSchema: GeneratePersonalizedLearningPlanOutputSchema,
   },
   async (input) => {
-    const {output} = await prompt({...input, username: 'student'}); // Passing a mock username
+    const {output} = await prompt(input);
     return output!;
   }
 );

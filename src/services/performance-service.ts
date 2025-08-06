@@ -2,9 +2,8 @@
 // For now, we'll use mock data to simulate fetching student performance.
 
 const mockPerformanceData: Record<string, any> = {
-    'student': {
-      // This now includes all subjects for the grade level.
-      subjects: ['Maths', 'Science', 'Social', 'English'],
+    'student-9': {
+      subjects: ['Maths', 'Science', 'Social', 'English', 'Hindi/Kannada'],
       strengths: ['Science', 'English'],
       weaknesses: ['Maths', 'Social'],
       recentScores: [
@@ -14,18 +13,31 @@ const mockPerformanceData: Record<string, any> = {
         { topic: 'Social', score: 71 },
       ],
       recommendations: 'Focus on practice problems for Algebra and review key historical dates.',
-      // The agent will use this to automatically determine the plan's duration.
       recommendedStudyTime: '2 hours'
+    },
+    'student-11': {
+        subjects: ['Physics', 'Chemistry', 'Zoology', 'Botany', 'Advanced Maths'],
+        strengths: ['Physics', 'Botany'],
+        weaknesses: ['Chemistry', 'Zoology', 'Advanced Maths'],
+        recentScores: [
+          { topic: 'Physics', score: 90 },
+          { topic: 'Chemistry', score: 60 },
+          { topic: 'Zoology', score: 75 },
+          { topic: 'Botany', score: 85 },
+          { topic: 'Advanced Maths', score: 55 },
+        ],
+        recommendations: 'Dedicate more time to practicing chemical equations and calculus problems.',
+        recommendedStudyTime: '3 hours'
     }
   };
   
   export function getStudentPerformance(username: string) {
     console.log(`Fetching performance data for ${username}...`);
     // Mocking for different grade levels. In a real app, this would be dynamic.
-    const studentData = mockPerformanceData[username];
+    // We are simulating having different users for different grades.
+    const grade = username.includes('11') || username.includes('12') ? 11 : 9;
+    const studentData = grade >= 11 ? mockPerformanceData['student-11'] : mockPerformanceData['student-9'];
     
-    // A more realistic service would look up the student's grade and return the correct subjects.
-    // For now, we'll just return the default.
     if (studentData) {
         return studentData;
     }
