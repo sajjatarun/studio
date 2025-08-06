@@ -3,6 +3,8 @@
 
 const mockPerformanceData: Record<string, any> = {
     'student': {
+      // This now includes all subjects for the grade level.
+      subjects: ['Maths', 'Science', 'Social', 'English'],
       strengths: ['Science', 'English'],
       weaknesses: ['Maths', 'Social'],
       recentScores: [
@@ -19,7 +21,17 @@ const mockPerformanceData: Record<string, any> = {
   
   export function getStudentPerformance(username: string) {
     console.log(`Fetching performance data for ${username}...`);
-    return mockPerformanceData[username] || { 
+    // Mocking for different grade levels. In a real app, this would be dynamic.
+    const studentData = mockPerformanceData[username];
+    
+    // A more realistic service would look up the student's grade and return the correct subjects.
+    // For now, we'll just return the default.
+    if (studentData) {
+        return studentData;
+    }
+
+    return { 
+        subjects: [],
         strengths: [], 
         weaknesses: [], 
         recentScores: [],

@@ -16,7 +16,7 @@ import { getStudentPerformance } from '@/services/performance-service';
 const getStudentPerformanceTool = ai.defineTool(
     {
       name: 'getStudentPerformance',
-      description: "Gets the student's past performance data, including strengths, areas for improvement, and recommended study time.",
+      description: "Gets the student's past performance data, including a list of all subjects for their grade, their strengths, areas for improvement, and a recommended study time.",
       inputSchema: z.object({ username: z.string().describe("The student's username.") }),
       outputSchema: z.any(),
     },
@@ -64,12 +64,13 @@ const prompt = ai.definePrompt({
   prompt: `You are an AI learning assistant that helps students create personalized weekly learning plans.
 
   Your first step is to call the getStudentPerformance tool to get the student's historical data.
-  This data includes their strengths, weaknesses, and a recommended daily study time. The subjects mentioned in strengths and weaknesses are the ONLY subjects you should include in the plan. Do not invent other subjects like 'History'.
+  This data includes their strengths, weaknesses, a recommended daily study time, and a list of all subjects they need to study.
 
   The user may have also just completed a quiz. If a 'quizScore' is provided, use it as the most current data point.
   Based on this new score, you should adjust the recommended daily study time. If the score is high (e.g., >85%), you might slightly decrease the study time from the recommendation. If the score is low (e.g., <60%), you should increase it.
 
-  When creating the schedule, you MUST allocate study time for different subjects based on the student's needs. If the recent quiz score was low, allocate MORE time to that subject. If their weaknesses include certain topics, ensure those are covered. Use the student's strengths to identify subjects that might need less time.
+  When creating the schedule, you MUST include ALL subjects from the 'subjects' list in the weekly plan.
+  You should allocate study time for different subjects based on the student's needs. If the recent quiz score was low, allocate MORE time to that subject. If their weaknesses include certain topics, ensure those are covered. Use the student's strengths to identify subjects that might need less time.
 
   Based on their goals, past performance, grade level, learning style, and the adjusted recommended study time, create a detailed and effective weekly learning plan.
 
