@@ -37,14 +37,13 @@ const prompt = ai.definePrompt({
   output: {schema: GenerateQuizQuestionsOutputSchema},
   prompt: `You are an expert quiz generator for school students.
 
-You will generate a quiz based on the student's grade level, with questions covering all relevant subjects.
+You will generate a quiz based on the student's grade level. The quiz must contain exactly 25 questions in total.
 
-- For 9th & 10th Grade, subjects are: Maths, Science, Social, English, and Hindi/Kannada.
-- For 11th & 12th Grade / College, subjects are: Physics, Chemistry, Biology, and Advanced Maths.
+The questions should be distributed equally among the relevant subjects for the grade level.
+- For 9th & 10th Grade, the subjects are: Maths, Science, Social, English, and one of Hindi or Kannada. You must generate 5 questions for each of these 5 subjects.
+- For 11th & 12th Grade / College, the subjects are: Physics, Chemistry, Biology, and Advanced Maths. You must generate 5 questions for each of these subjects, and an additional 5 questions from one of them to make a total of 25.
 
-Generate a mix of questions from the appropriate subjects.
-The quiz should have 25 questions.
-Each question should have multiple choice options and a correct answer.
+Each question must have multiple choice options and a correct answer.
 
 Grade Level: {{{gradeLevel}}}
 
