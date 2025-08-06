@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, Suspense } from 'react';
@@ -19,8 +20,8 @@ import { useSearchParams } from 'next/navigation';
 
 const formSchema = z.object({
   studentGoals: z.string().min(10, { message: 'Please describe your goals in at least 10 characters.' }),
-  gradeLevel: z.string({ required_error: 'Please select your grade level.' }),
   learningStyle: z.string({ required_error: 'Please select your learning style.' }),
+  gradeLevel: z.string().optional(),
 });
 
 function LearningPlanFormComponent() {
@@ -44,6 +45,7 @@ function LearningPlanFormComponent() {
     try {
       const result = await generatePersonalizedLearningPlan({
         ...values,
+        gradeLevel: '11th Grade',
         quizScore: score ? parseFloat(score) : undefined,
       });
       setLearningPlan(result.weeklyLearningPlan);
@@ -90,31 +92,6 @@ function LearningPlanFormComponent() {
                     <FormControl>
                       <Textarea placeholder="e.g., 'Ace my upcoming calculus final' or 'Understand the basics of chemistry'" {...field} />
                     </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                name="gradeLevel"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Grade Level</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Select your grade" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        <SelectItem value="9th Grade">9th Grade</SelectItem>
-                        <SelectItem value="10th Grade">10th Grade</SelectItem>
-                        <SelectItem value="11th Grade">11th Grade</SelectItem>
-                        <SelectItem value="12th Grade">12th Grade</SelectItem>
-                        <SelectItem value="College Freshman">College Freshman</SelectItem>
-                      </SelectContent>
-                    </Select>
                     <FormMessage />
                   </FormItem>
                 )}
