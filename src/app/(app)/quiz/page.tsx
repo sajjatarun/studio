@@ -16,6 +16,7 @@ import { QuizInterface } from '@/components/quiz-interface';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 const formSchema = z.object({
+  subject: z.string({ required_error: 'Please select a subject.' }),
   learningPlanContent: z.string().min(5, { message: 'Please enter a topic with at least 5 characters.' }),
   numberOfQuestions: z.coerce.number().min(1).max(10),
 });
@@ -76,11 +77,34 @@ export default function QuizPage() {
       <Card className="w-full max-w-lg">
         <CardHeader>
           <CardTitle>Quiz Setup</CardTitle>
-          <CardDescription>Enter a topic to generate a quiz.</CardDescription>
+          <CardDescription>Enter a subject and topic to generate a quiz.</CardDescription>
         </CardHeader>
         <CardContent>
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+              <FormField
+                control={form.control}
+                name="subject"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Subject</FormLabel>
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select a subject" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="Physics">Physics</SelectItem>
+                        <SelectItem value="Maths">Maths</SelectItem>
+                        <SelectItem value="Chemistry">Chemistry</SelectItem>
+                        <SelectItem value="Biology">Biology</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
               <FormField
                 control={form.control}
                 name="learningPlanContent"
@@ -88,7 +112,7 @@ export default function QuizPage() {
                   <FormItem>
                     <FormLabel>Topic</FormLabel>
                     <FormControl>
-                      <Input placeholder="e.g., 'The American Revolution' or 'Mitochondrial DNA'" {...field} />
+                      <Input placeholder="e.g., 'Newton's Laws of Motion' or 'Algebraic Equations'" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
