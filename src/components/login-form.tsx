@@ -38,9 +38,9 @@ export function LoginForm() {
     await new Promise(resolve => setTimeout(resolve, 1000));
     toast({
       title: 'Login Successful',
-      description: 'Redirecting to your dashboard...',
+      description: 'First, let\'s test your knowledge with a quick quiz.',
     });
-    router.push('/dashboard');
+    router.push('/quiz');
     setIsLoading(false);
   }
 

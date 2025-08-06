@@ -37,6 +37,7 @@ const GeneratePersonalizedLearningPlanInputSchema = z.object({
   learningStyle: z
     .string()
     .describe('The preferred learning style of the student (e.g., visual, auditory, kinesthetic).'),
+  quizScore: z.number().optional().describe('The score (percentage) from the most recent quiz.'),
 });
 export type GeneratePersonalizedLearningPlanInput = z.infer<
   typeof GeneratePersonalizedLearningPlanInputSchema
@@ -62,14 +63,20 @@ const prompt = ai.definePrompt({
   tools: [getStudentPerformanceTool],
   prompt: `You are an AI learning assistant that helps students create personalized daily learning plans.
 
-  Your first step is to call the getStudentPerformance tool to get the student's data.
+  Your first step is to call the getStudentPerformance tool to get the student's historical data.
   This data includes their strengths, weaknesses, and a recommended daily study time.
-  
-  Based on their goals, past performance, grade level, learning style, and the recommended study time you retrieved, create a detailed and effective daily learning plan.
+
+  The user may have also just completed a quiz. If a 'quizScore' is provided, use it as the most current data point.
+  Based on this new score, you should adjust the recommended study time. If the score is high (e.g., >85%), you might slightly decrease the study time from the recommendation. If the score is low (e.g., <60%), you should increase it.
+
+  Based on their goals, past performance, grade level, learning style, and the adjusted recommended study time, create a detailed and effective daily learning plan.
 
   Student Goals: {{{studentGoals}}}
   Grade Level: {{{gradeLevel}}}
   Learning Style: {{{learningStyle}}}
+  {{#if quizScore}}
+  Recent Quiz Score: {{{quizScore}}}%
+  {{/if}}
 
   Generate the output as an HTML table that looks like a school timetable.
   The table should have columns for "Time", "Subject", and "Activity".

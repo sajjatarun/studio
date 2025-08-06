@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import type { Quiz, QuizQuestion } from '@/lib/types';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 import { Button } from './ui/button';
@@ -8,7 +9,7 @@ import { RadioGroup, RadioGroupItem } from './ui/radio-group';
 import { Label } from './ui/label';
 import { Progress } from './ui/progress';
 import { cn } from '@/lib/utils';
-import { CheckCircle, XCircle, Award, RotateCw } from 'lucide-react';
+import { CheckCircle, XCircle, Award, RotateCw, BookOpen } from 'lucide-react';
 
 interface QuizInterfaceProps {
   quiz: Quiz;
@@ -16,6 +17,7 @@ interface QuizInterfaceProps {
 }
 
 export function QuizInterface({ quiz, onCreateNewQuiz }: QuizInterfaceProps) {
+  const router = useRouter();
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, string>>({});
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -50,6 +52,11 @@ export function QuizInterface({ quiz, onCreateNewQuiz }: QuizInterfaceProps) {
     }
   }
 
+  const handleGoToLearningPlan = () => {
+    const percentage = (score / quiz.questions.length) * 100;
+    router.push(`/learning-plan?score=${percentage}`);
+  }
+
   if (isSubmitted) {
     return (
         <div className="w-full max-w-2xl mx-auto p-4">
@@ -66,8 +73,11 @@ export function QuizInterface({ quiz, onCreateNewQuiz }: QuizInterfaceProps) {
                         {score} / {quiz.questions.length}
                     </div>
                     <Progress value={(score / quiz.questions.length) * 100} className="w-full" />
-                    <div className="space-y-4">
-                        <Button onClick={onCreateNewQuiz} size="lg" className="w-full">
+                    <div className="space-y-4 pt-4">
+                        <Button onClick={handleGoToLearningPlan} size="lg" className="w-full">
+                            <BookOpen className="mr-2 h-4 w-4" /> Go to Learning Plan
+                        </Button>
+                        <Button onClick={onCreateNewQuiz} size="lg" variant="outline" className="w-full">
                             <RotateCw className="mr-2 h-4 w-4" /> Create a New Quiz
                         </Button>
                     </div>
