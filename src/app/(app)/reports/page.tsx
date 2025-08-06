@@ -1,10 +1,10 @@
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { BarChart, Book, CheckCircle, Target, ArrowUp, ArrowDown } from "lucide-react";
+import { BarChart, CheckCircle, Target, ArrowUp } from "lucide-react";
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
 import { Separator } from "@/components/ui/separator";
-import { LineChart as RechartsLineChart, Line, XAxis, YAxis, CartesianGrid } from 'recharts';
+import { LineChart as RechartsLineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip } from 'recharts';
 
 const performanceData = [
   { week: "Week 1", score: 78 },
@@ -127,7 +127,7 @@ export default function ReportsPage() {
                     <h3 className="font-semibold text-green-600">Strengths</h3>
                     <Separator className="my-2" />
                     <div className="flex flex-wrap gap-2">
-                        {areas.strengths.map(topic => (
+                        {areas.strengths.map((topic) => (
                             <span key={topic} className="rounded-full bg-green-100 px-3 py-1 text-sm text-green-800">{topic}</span>
                         ))}
                     </div>
@@ -136,7 +136,7 @@ export default function ReportsPage() {
                     <h3 className="font-semibold text-red-600">Areas for Improvement</h3>
                     <Separator className="my-2" />
                     <div className="flex flex-wrap gap-2">
-                        {areas.improvements.map(topic => (
+                        {areas.improvements.map((topic) => (
                             <span key={topic} className="rounded-full bg-red-100 px-3 py-1 text-sm text-red-800">{topic}</span>
                         ))}
                     </div>

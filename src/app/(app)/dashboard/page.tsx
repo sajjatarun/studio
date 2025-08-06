@@ -3,7 +3,7 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { BarChart, Book, CheckCircle, Target } from "lucide-react";
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
-import { BarChart as RechartsBarChart, Bar, XAxis, YAxis, CartesianGrid } from 'recharts';
+import { BarChart as RechartsBarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip } from 'recharts';
 import { Separator } from "@/components/ui/separator";
 
 const weeklyProgress = [
@@ -35,7 +35,7 @@ export default function DashboardPage() {
     <div className="space-y-8">
       <div>
         <h1 className="text-3xl font-bold tracking-tight">Welcome back, Student!</h1>
-        <p className="text-muted-foreground">Here&apos;s your learning journey at a glance.</p>
+        <p className="text-muted-foreground">Here's your learning journey at a glance.</p>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -115,8 +115,8 @@ export default function DashboardPage() {
         </Card>
         <Card className="lg:col-span-3">
           <CardHeader>
-            <CardTitle>Today&apos;s Plan</CardTitle>
-            <CardDescription>Let&apos;s get these done today!</CardDescription>
+            <CardTitle>Today's Plan</CardTitle>
+            <CardDescription>Let's get these done today!</CardDescription>
           </CardHeader>
           <CardContent>
             <ul className="space-y-3">
