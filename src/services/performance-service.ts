@@ -3,15 +3,15 @@
 
 const mockPerformanceData: Record<string, any> = {
     'student': {
-      strengths: ['Biology', 'Physics'],
-      weaknesses: ['Chemistry', 'Maths'],
+      strengths: ['Science', 'English'],
+      weaknesses: ['Maths', 'Social'],
       recentScores: [
-        { topic: 'Physics', score: 92 },
+        { topic: 'Science', score: 92 },
         { topic: 'Maths', score: 65 },
-        { topic: 'Biology', score: 88 },
-        { topic: 'Chemistry', score: 71 },
+        { topic: 'English', score: 88 },
+        { topic: 'Social', score: 71 },
       ],
-      recommendations: 'Focus on practice problems for Organic Chemistry and review key Calculus concepts.',
+      recommendations: 'Focus on practice problems for Algebra and review key historical dates.',
       // The agent will use this to automatically determine the plan's duration.
       recommendedStudyTime: '2 hours'
     }
