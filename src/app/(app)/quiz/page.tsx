@@ -7,7 +7,6 @@ import * as z from 'zod';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
-import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { generateQuizQuestions } from '@/ai/flows/generate-quiz-questions';
 import { Loader2, Sparkles } from 'lucide-react';
@@ -16,14 +15,9 @@ import { QuizInterface } from '@/components/quiz-interface';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 const formSchema = z.object({
-  subject: z.string({ required_error: 'Please select a subject.' }),
   gradeLevel: z.string({ required_error: 'Please select your grade level.' }),
-  learningPlanContent: z.string().min(5, { message: 'Please enter a topic with at least 5 characters.' }),
-  numberOfQuestions: z.coerce.number().min(1).max(10),
+  numberOfQuestions: z.coerce.number().min(3).max(10),
 });
-
-const subjects9And10 = ['Maths', 'Science', 'Social', 'English', 'Hindi/Kannada'];
-const subjects11And12 = ['Physics', 'Chemistry', 'Biology', 'Advanced Maths'];
 
 export default function QuizPage() {
   const { toast } = useToast();
@@ -34,25 +28,9 @@ export default function QuizPage() {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      learningPlanContent: '',
       numberOfQuestions: 5,
     },
   });
-
-  const watchedGrade = form.watch('gradeLevel');
-
-  let subjectList: string[] = [];
-  if (['9th Grade', '10th Grade'].includes(watchedGrade)) {
-    subjectList = subjects9And10;
-  } else if (['11th Grade', '12th Grade', 'College Freshman'].includes(watchedGrade)) {
-    subjectList = subjects11And12;
-  }
-  
-  // Reset subject if grade changes and selected subject is no longer valid
-  if (watchedGrade && form.getValues('subject') && !subjectList.includes(form.getValues('subject'))) {
-      form.setValue('subject', '');
-  }
-
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsLoading(true);
@@ -96,7 +74,7 @@ export default function QuizPage() {
       <Card className="w-full max-w-lg">
         <CardHeader>
           <CardTitle>Quiz Setup</CardTitle>
-          <CardDescription>Enter a subject and topic to generate a quiz.</CardDescription>
+          <CardDescription>Select your grade to generate a comprehensive quiz.</CardDescription>
         </CardHeader>
         <CardContent>
           <Form {...form}>
@@ -127,41 +105,6 @@ export default function QuizPage() {
               />
               <FormField
                 control={form.control}
-                name="subject"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Subject</FormLabel>
-                    <Select onValueChange={field.onChange} value={field.value} defaultValue={field.value} disabled={!watchedGrade}>
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Select a subject" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        {subjectList.map(subject => (
-                            <SelectItem key={subject} value={subject}>{subject}</SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="learningPlanContent"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Topic</FormLabel>
-                    <FormControl>
-                      <Input placeholder="e.g., 'Newton's Laws of Motion' or 'Algebraic Equations'" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
                 name="numberOfQuestions"
                 render={({ field }) => (
                   <FormItem>
@@ -182,7 +125,7 @@ export default function QuizPage() {
                   </FormItem>
                 )}
               />
-              <Button type="submit" disabled={isLoading} className="w-full">
+              <Button type="submit" disabled={isLoading || !form.getValues('gradeLevel')} className="w-full">
                 {isLoading ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
