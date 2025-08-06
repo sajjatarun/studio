@@ -22,6 +22,9 @@ const formSchema = z.object({
   numberOfQuestions: z.coerce.number().min(1).max(10),
 });
 
+const subjects9And10 = ['Maths', 'Science', 'Social', 'English', 'Hindi/Kannada'];
+const subjects11And12 = ['Physics', 'Maths', 'Chemistry', 'Biology'];
+
 export default function QuizPage() {
   const { toast } = useToast();
   const [quiz, setQuiz] = useState<Quiz | null>(null);
@@ -35,6 +38,21 @@ export default function QuizPage() {
       numberOfQuestions: 5,
     },
   });
+
+  const watchedGrade = form.watch('gradeLevel');
+
+  let subjectList: string[] = [];
+  if (['9th Grade', '10th Grade'].includes(watchedGrade)) {
+    subjectList = subjects9And10;
+  } else if (['11th Grade', '12th Grade', 'College Freshman'].includes(watchedGrade)) {
+    subjectList = subjects11And12;
+  }
+  
+  // Reset subject if grade changes and selected subject is no longer valid
+  if (watchedGrade && !subjectList.includes(form.getValues('subject'))) {
+      form.setValue('subject', '');
+  }
+
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsLoading(true);
@@ -83,33 +101,6 @@ export default function QuizPage() {
         <CardContent>
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-              <FormField
-                control={form.control}
-                name="subject"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Subject</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Select a subject" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        <SelectItem value="Physics">Physics</SelectItem>
-                        <SelectItem value="Maths">Maths</SelectItem>
-                        <SelectItem value="Chemistry">Chemistry</SelectItem>
-                        <SelectItem value="Biology">Biology</SelectItem>
-                        <SelectItem value="Science">Science</SelectItem>
-                        <SelectItem value="Social">Social</SelectItem>
-                        <SelectItem value="English">English</SelectItem>
-                        <SelectItem value="Hindi/Kannada">Hindi/Kannada</SelectItem>
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
                <FormField
                 control={form.control}
                 name="gradeLevel"
@@ -128,6 +119,28 @@ export default function QuizPage() {
                         <SelectItem value="11th Grade">11th Grade</SelectItem>
                         <SelectItem value="12th Grade">12th Grade</SelectItem>
                         <SelectItem value="College Freshman">College Freshman</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="subject"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Subject</FormLabel>
+                    <Select onValueChange={field.onChange} defaultValue={field.value} disabled={!watchedGrade}>
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select a subject" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        {subjectList.map(subject => (
+                            <SelectItem key={subject} value={subject}>{subject}</SelectItem>
+                        ))}
                       </SelectContent>
                     </Select>
                     <FormMessage />
