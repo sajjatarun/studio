@@ -1,10 +1,10 @@
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { BarChart, CheckCircle, Target, ArrowUp } from "lucide-react";
+import { BarChart as BarChartIcon, CheckCircle, Target, ArrowUp } from "lucide-react";
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
 import { Separator } from "@/components/ui/separator";
-import { LineChart as RechartsLineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip } from 'recharts';
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts';
 
 const performanceData = [
   { week: "Week 1", score: 78 },
@@ -75,7 +75,7 @@ export default function ReportsPage() {
             </div>
              <div className="flex items-center gap-4 rounded-lg bg-muted/50 p-4">
                 <div className="rounded-full bg-orange-500/10 p-3">
-                    <BarChart className="h-6 w-6 text-orange-500" />
+                    <BarChartIcon className="h-6 w-6 text-orange-500" />
                 </div>
                 <div>
                     <p className="text-sm text-muted-foreground">Time Studied</p>
@@ -93,7 +93,7 @@ export default function ReportsPage() {
           </CardHeader>
           <CardContent className="pl-2">
             <ChartContainer config={chartConfig} className="h-[300px] w-full">
-              <RechartsLineChart data={performanceData} accessibilityLayer>
+              <LineChart data={performanceData} accessibilityLayer>
                 <CartesianGrid vertical={false} />
                 <XAxis
                   dataKey="week"
@@ -112,7 +112,7 @@ export default function ReportsPage() {
                   content={<ChartTooltipContent />}
                 />
                 <Line type="monotone" dataKey="score" stroke="var(--color-score)" strokeWidth={3} dot={true} />
-              </RechartsLineChart>
+              </LineChart>
             </ChartContainer>
           </CardContent>
         </Card>
