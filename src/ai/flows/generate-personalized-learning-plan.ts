@@ -1,7 +1,7 @@
 // src/ai/flows/generate-personalized-learning-plan.ts
 'use server';
 /**
- * @fileOverview Generates a personalized daily learning plan for a student based on their goals and past performance.
+ * @fileOverview Generates a personalized weekly learning plan for a student based on their goals and past performance.
  *
  * - generatePersonalizedLearningPlan - A function that generates the personalized learning plan.
  * - GeneratePersonalizedLearningPlanInput - The input type for the generatePersonalizedLearningPlan function.
@@ -44,7 +44,7 @@ export type GeneratePersonalizedLearningPlanInput = z.infer<
 >;
 
 const GeneratePersonalizedLearningPlanOutputSchema = z.object({
-  dailyLearningPlan: z.string().describe('A personalized daily learning plan for the student, formatted as an HTML table.'),
+  weeklyLearningPlan: z.string().describe('A personalized weekly learning plan for the student, formatted as an HTML table.'),
 });
 export type GeneratePersonalizedLearningPlanOutput = z.infer<
   typeof GeneratePersonalizedLearningPlanOutputSchema
@@ -61,15 +61,15 @@ const prompt = ai.definePrompt({
   input: {schema: GeneratePersonalizedLearningPlanInputSchema},
   output: {schema: GeneratePersonalizedLearningPlanOutputSchema},
   tools: [getStudentPerformanceTool],
-  prompt: `You are an AI learning assistant that helps students create personalized daily learning plans.
+  prompt: `You are an AI learning assistant that helps students create personalized weekly learning plans.
 
   Your first step is to call the getStudentPerformance tool to get the student's historical data.
   This data includes their strengths, weaknesses, and a recommended daily study time.
 
   The user may have also just completed a quiz. If a 'quizScore' is provided, use it as the most current data point.
-  Based on this new score, you should adjust the recommended study time. If the score is high (e.g., >85%), you might slightly decrease the study time from the recommendation. If the score is low (e.g., <60%), you should increase it.
+  Based on this new score, you should adjust the recommended daily study time. If the score is high (e.g., >85%), you might slightly decrease the study time from the recommendation. If the score is low (e.g., <60%), you should increase it.
 
-  Based on their goals, past performance, grade level, learning style, and the adjusted recommended study time, create a detailed and effective daily learning plan.
+  Based on their goals, past performance, grade level, learning style, and the adjusted recommended study time, create a detailed and effective weekly learning plan.
 
   Student Goals: {{{studentGoals}}}
   Grade Level: {{{gradeLevel}}}
@@ -78,15 +78,17 @@ const prompt = ai.definePrompt({
   Recent Quiz Score: {{{quizScore}}}%
   {{/if}}
 
-  Generate the output as an HTML table that looks like a school timetable.
-  The table should have columns for "Time", "Subject", and "Activity".
+  Generate the output as an HTML table that looks like a school timetable for the entire week (Monday to Sunday).
+  The table should have columns for "Day", "Time", "Subject", and "Activity".
   Use appropriate table tags: <table>, <thead>, <tbody>, <tr>, <th>, and <td>.
+  Group activities for the same day together.
   Do not include any CSS or style tags. The table should be unstyled.
   
   Example format:
   <table>
     <thead>
       <tr>
+        <th>Day</th>
         <th>Time</th>
         <th>Subject</th>
         <th>Activity</th>
@@ -94,14 +96,22 @@ const prompt = ai.definePrompt({
     </thead>
     <tbody>
       <tr>
+        <td>Monday</td>
         <td>9:00 AM - 10:00 AM</td>
         <td>Math</td>
         <td>Review chapter on Algebra</td>
       </tr>
+      <tr>
+        <td>Monday</td>
+        <td>10:00 AM - 11:00 AM</td>
+        <td>Science</td>
+        <td>Watch video on cell structures</td>
+      </tr>
+      ...
     </tbody>
   </table>
 
-  Daily Learning Plan:`,
+  Weekly Learning Plan:`,
 });
 
 const generatePersonalizedLearningPlanFlow = ai.defineFlow(

@@ -46,7 +46,7 @@ function LearningPlanFormComponent() {
         ...values,
         quizScore: score ? parseFloat(score) : undefined,
       });
-      setLearningPlan(result.dailyLearningPlan);
+      setLearningPlan(result.weeklyLearningPlan);
        toast({
         title: 'Plan Generated!',
         description: 'Your new learning plan is ready.',
@@ -163,7 +163,7 @@ function LearningPlanFormComponent() {
       <Card className="lg:col-span-3">
         <CardHeader>
           <CardTitle>Your Generated Plan</CardTitle>
-          <CardDescription>Your personalized daily plan will appear here.</CardDescription>
+          <CardDescription>Your personalized weekly plan will appear here.</CardDescription>
         </CardHeader>
         <CardContent className="prose dark:prose-invert max-w-none">
           {isLoading && (
