@@ -47,7 +47,7 @@ export type GeneratePersonalizedLearningPlanInput = z.infer<
 >;
 
 const GeneratePersonalizedLearningPlanOutputSchema = z.object({
-  dailyLearningPlan: z.string().describe('A personalized daily learning plan for the student.'),
+  dailyLearningPlan: z.string().describe('A personalized daily learning plan for the student, formatted as an HTML table.'),
 });
 export type GeneratePersonalizedLearningPlanOutput = z.infer<
   typeof GeneratePersonalizedLearningPlanOutputSchema
@@ -74,17 +74,40 @@ const prompt = ai.definePrompt({
   Learning Style: {{{learningStyle}}}
   Available Time: {{{availableTime}}}
 
+  Generate the output as an HTML table that looks like a school timetable.
+  The table should have columns for "Time", "Subject", and "Activity".
+  Use appropriate table tags: <table>, <thead>, <tbody>, <tr>, <th>, and <td>.
+  Do not include any CSS or style tags. The table should be unstyled.
+  
+  Example format:
+  <table>
+    <thead>
+      <tr>
+        <th>Time</th>
+        <th>Subject</th>
+        <th>Activity</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>9:00 AM - 10:00 AM</td>
+        <td>Math</td>
+        <td>Review chapter on Algebra</td>
+      </tr>
+    </tbody>
+  </table>
+
   Daily Learning Plan:`,
 });
 
-const generatePersonalizedLearningPla_npm install-and-save zodnFlow = ai.defineFlow(
+const generatePersonalizedLearningPlanFlow = ai.defineFlow(
   {
     name: 'generatePersonalizedLearningPlanFlow',
     inputSchema: GeneratePersonalizedLearningPlanInputSchema,
     outputSchema: GeneratePersonalizedLearningPlanOutputSchema,
   },
-  async input => {
-     const {output} = await prompt({...input, username: 'student'}); // Passing a mock username
+  async (input) => {
+    const {output} = await prompt({...input, username: 'student'}); // Passing a mock username
     return output!;
   }
 );

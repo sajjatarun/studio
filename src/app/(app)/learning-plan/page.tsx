@@ -187,9 +187,10 @@ export default function LearningPlanPage() {
               </div>
             )}
             {learningPlan && (
-              <div className="whitespace-pre-wrap rounded-lg bg-muted/50 p-6 font-sans text-sm">
-                {learningPlan}
-              </div>
+              <div 
+                className="[&_table]:w-full [&_table]:border-collapse [&_th]:border [&_th]:p-2 [&_th]:text-left [&_td]:border [&_td]:p-2"
+                dangerouslySetInnerHTML={{ __html: learningPlan }} 
+              />
             )}
             {!isLoading && !learningPlan && (
               <div className="flex flex-col items-center justify-center space-y-4 text-center h-full min-h-[300px] rounded-lg border-2 border-dashed">
