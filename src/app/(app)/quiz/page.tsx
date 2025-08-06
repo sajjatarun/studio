@@ -17,6 +17,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 
 const formSchema = z.object({
   subject: z.string({ required_error: 'Please select a subject.' }),
+  gradeLevel: z.string({ required_error: 'Please select your grade level.' }),
   learningPlanContent: z.string().min(5, { message: 'Please enter a topic with at least 5 characters.' }),
   numberOfQuestions: z.coerce.number().min(1).max(10),
 });
@@ -99,6 +100,34 @@ export default function QuizPage() {
                         <SelectItem value="Maths">Maths</SelectItem>
                         <SelectItem value="Chemistry">Chemistry</SelectItem>
                         <SelectItem value="Biology">Biology</SelectItem>
+                        <SelectItem value="Science">Science</SelectItem>
+                        <SelectItem value="Social">Social</SelectItem>
+                        <SelectItem value="English">English</SelectItem>
+                        <SelectItem value="Hindi/Kannada">Hindi/Kannada</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+               <FormField
+                control={form.control}
+                name="gradeLevel"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Grade Level</FormLabel>
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select your grade" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="9th Grade">9th Grade</SelectItem>
+                        <SelectItem value="10th Grade">10th Grade</SelectItem>
+                        <SelectItem value="11th Grade">11th Grade</SelectItem>
+                        <SelectItem value="12th Grade">12th Grade</SelectItem>
+                        <SelectItem value="College Freshman">College Freshman</SelectItem>
                       </SelectContent>
                     </Select>
                     <FormMessage />

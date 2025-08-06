@@ -13,6 +13,7 @@ import {z} from 'genkit';
 
 const GenerateQuizQuestionsInputSchema = z.object({
   subject: z.string().describe('The subject of the quiz.'),
+  gradeLevel: z.string().describe('The grade level of the student.'),
   learningPlanContent: z
     .string()
     .describe('The content of the learning plan to generate questions from.'),
@@ -44,11 +45,12 @@ const prompt = ai.definePrompt({
   output: {schema: GenerateQuizQuestionsOutputSchema},
   prompt: `You are an expert quiz generator for school students.
 
-You will generate a quiz based on the learning plan content provided for the given subject.
+You will generate a quiz based on the learning plan content provided for the given subject and grade level.
 The quiz should have the number of questions specified in the input.
 Each question should have multiple choice options and a correct answer.
 
 Subject: {{{subject}}}
+Grade Level: {{{gradeLevel}}}
 Learning Plan Content: {{{learningPlanContent}}}
 Number of Questions: {{{numberOfQuestions}}}
 
